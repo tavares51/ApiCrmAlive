@@ -7,13 +7,14 @@ using Newtonsoft.Json;
 
 namespace ApiCrmAlive.Services.Marketplaces.MercadoLivre;
 
-public class MercadoLivreAuthService(HttpClient http) : IMercadoLivreAuthService
+public class MercadoLivreAuthService(HttpClient http, IConfiguration config) : IMercadoLivreAuthService
 {
     private readonly HttpClient _http = http;
-    private const string TokenFile = "ml_token.json";
+    private static readonly string TokenFile = Environment.GetEnvironmentVariable("ML_TOKEN_FILE") ?? "ml_token.json";
 
-    private const string ClientId = "3384901064949504";
-    private const string ClientSecret = "bohz1QInpx0B6W5H3CAT1LQzyKPRes3A";
+    // Credentials come from configuration (MercadoLivre__ClientId / MercadoLivre__ClientSecret), never from source code.
+    private readonly string ClientId = config["MercadoLivre:ClientId"] ?? string.Empty;
+    private readonly string ClientSecret = config["MercadoLivre:ClientSecret"] ?? string.Empty;
     private const string RedirectUri = "https://www.google.com/";
     private const string UrlToken = "https://api.mercadolibre.com/oauth/token";
 
